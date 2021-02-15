@@ -337,6 +337,7 @@ if __name__ == '__main__':
             speak(" Indigo website is open now, have a good journey !")
             time.sleep(2)
 
+
         elif "hotel" in statement or "hotel booking" in statement:
             speak('Opening go ibibo .com')
             webbrowser.open_new_tab('goibibo.com/hotels')
@@ -351,8 +352,20 @@ if __name__ == '__main__':
             webbrowser.open_new_tab("https://medicine.careers360.com/colleges/ranking")
             speak("Colleges as per NIRF rankings are opened!")
             time.sleep(2)
+            
+        elif 'Top Law colleges in India' in statement or 'Indian law College' in statement or 'law College' in statement:
+            speak('Here are some top website for law Colleges in India')
+            webbrowser.open_new_tab("https://www.collegedekho.com/law-humanities/law-colleges-in-india/")
+            speak(" College Deko website is opened!")
+            time.sleep(2)
+        elif 'Top Research colleges in India' in statement or 'Indian research College' in statement or 'research College' in statement:
+            speak('Here are some top website for Research Colleges in India')
+            webbrowser.open_new_tab("https://www.biotecnika.org/2019/09/top-govt-research-institutes-present-in-india-top-10-list/")
+            speak(" Biotechnika website is opened!")
+            time.sleep(2)
 
         elif "weather" in statement:
+
             api_key = "8ef61edcf1c576d65d836254e11ea420"
             base_url = "https://api.openweathermap.org/data/2.5/weather?"
             speak("whats the city name")
@@ -555,6 +568,33 @@ if __name__ == '__main__':
             except Exception as e:
                 print(e)
                 speak("I am not able to send this message")
+                  
+        elif 'travel' in statement or 'cab-booking' in statement or 'trip' in statement or 'ola' in statement or 'uber' in statement or 'Cab' in statement:
+            speak('It seems you are interested in travelling somewhere'
+                 'Want to Use Cab Sevices or Travel long distanced Trip')
+            print("Cab Sevices or Travel long distanced Trip")
+            travelask = takeCommand().lower()
+           
+            if "travel-long" or "distanced-trip" or "trip" in travelask:
+                websites = ['makemytrip', 'booking', 'airbnb', 'Trivago']
+                print('\n'.join(websites))
+                speak("what do you want to open?")
+                user_ip = takeCommand().lower().replace(' ', '')
+                for website in websites:
+                    if website in user_ip:
+                        speak('Opening' + str(website))
+                        webbrowser.open(website + '.com')
+
+            elif "cab-services" or "cab" in travelask:
+                print("Want to use Ola or Uber")
+                speak('Want to use Ola or Uber')
+                travelask2=takeCommand().lower()
+                if "ola" in travelask2:
+                    webbrowser.open_new_tab("https://www.olacabs.com")
+                    speak('Ola website is open now')
+                elif "uber" in travelask2:
+                    webbrowser.open_new_tab("https://www.uber.com/in/en/")
+                    speak('Uber website is open now')
 
         speak("Tell me how can I help you now?")
         statement = takeCommand().lower()
